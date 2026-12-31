@@ -1,0 +1,175 @@
+<svg viewBox="0 0 800 900" preserveAspectRatio="xMidYMax meet" role="group"
+  aria-label="Шударга ёсны бэлгэдэл Фемида дэнс барьж байна. Нэг талд нь 2027 бууж, нөгөө талаас нь 2026 цасан дээр унана.">
+  <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe3a0" /><stop offset="1" stop-color="#c98a2e" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3c9" /><stop offset="1" stop-color="#f5b640" />
+    </linearGradient>
+    <linearGradient id="robe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff7ec" /><stop offset="1" stop-color="#eccfc2" />
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#ffd36b" stop-opacity=".95" /><stop offset=".45" stop-color="#ffc04d" stop-opacity=".5" />
+      <stop offset="1" stop-color="#ffb43a" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9b5" stop-opacity="0" /><stop offset="1" stop-color="#ffe9b5" />
+    </linearGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6ee" /><stop offset="1" stop-color="#e9c3bd" />
+    </linearGradient>
+    <clipPath id="robeClip"><use href="#robeShape" /></clipPath>
+
+    <g id="tree">
+      <rect x="-9" y="-24" width="18" height="30" fill="#5b2a20" />
+      <path d="M0-120Q-40-50-92-16Q0 6 92-16Q40-50 0-120Z" fill="#12473a" />
+      <path d="M0-198Q-32-130-68-88Q0-66 68-88Q32-130 0-198Z" fill="#175747" />
+      <path d="M0-266Q-22-206-46-162Q0-144 46-162Q22-206 0-266Z" fill="#1d6853" />
+      <path d="M0-266Q-22-206-46-162Q-26-153-10-152ZM0-198Q-32-130-68-88Q-38-78-16-76ZM0-120Q-40-50-92-16Q-50-5-20-4Z" fill="#fff6ee" opacity=".2" />
+      <path d="M0-300l8 17 18 2-13 13 3 18-16-9-16 9 3-18-13-13 18-2Z" fill="#ffd98a" />
+    </g>
+    <g id="pan">
+      <circle r="7" fill="#c98a2e" />
+      <path d="M0 0L-104 198M0 0L104 198M0 0L18 192" fill="none" stroke="#e9b95c" stroke-width="3" stroke-dasharray="7 3" />
+    </g>
+    <g id="bowl">
+      <path d="M-112 198Q-78 240 0 240T112 198Z" fill="url(#brass)" />
+      <path d="M10 239Q86 236 112 198H70Q58 226 10 239Z" fill="#8f5418" opacity=".5" />
+      <rect x="-116" y="194" width="232" height="8" rx="4" fill="#ffe9b5" />
+    </g>
+  </defs>
+
+  <!-- Courthouse -->
+  <g class="court">
+    <path d="M400 440L70 560H730Z" /><rect x="90" y="566" width="620" height="28" />
+    @for (x of columns; track x) { <rect [attr.x]="x - 15" y="602" width="30" height="196" /> }
+    <rect x="70" y="798" width="660" height="22" /><rect x="40" y="820" width="720" height="40" />
+    <path d="M400 432L62 556L70 566L400 446L730 566L738 556Z" class="roof-snow" />
+  </g>
+
+  <path d="M-3000 846Q-900 800 100 834Q450 840 800 832Q1700 826 3800 846V1000H-3000Z" fill="url(#snow)" />
+
+  <!-- Decorated trees -->
+  @for (tree of [{ x: 28, s: 1.02 }, { x: 764, s: 1.12 }]; track tree.x) {
+    <g [attr.transform]="'translate(' + tree.x + ' 842) scale(' + tree.s + ')'">
+      <use href="#tree" />
+      @for (l of treeLights; track $index) {
+        <circle [attr.cx]="l[0]" [attr.cy]="l[1]" r="6" class="bulb" [class.late]="$index % 2"
+          [attr.fill]="['#ff6b5e', '#ffd98a', '#fff4e6'][$index % 3]" />
+      }
+    </g>
+  }
+
+  <!-- Plinth -->
+  <path d="M286 852H640L520 868H300Z" fill="#b77f80" opacity=".5" />
+  <rect x="306" y="762" width="188" height="80" fill="#e7c8bd" /><rect x="430" y="762" width="64" height="80" fill="#c4928f" />
+  <rect x="284" y="740" width="232" height="24" rx="3" fill="#fff4e6" /><rect x="436" y="740" width="80" height="24" rx="3" fill="#d9aea6" />
+  <rect x="284" y="838" width="232" height="22" rx="3" fill="#f6ded2" />
+  <g transform="translate(400 802)">
+    <circle r="25" fill="none" stroke="#12473a" stroke-width="13" />
+    <circle r="25" fill="none" stroke="#2a7d64" stroke-width="9" stroke-dasharray="4 5" />
+    <circle cx="-22" cy="-12" r="4" fill="#ffd98a" /><circle cx="22" cy="-12" r="4" fill="#ffd98a" /><circle cy="-26" r="4" fill="#ffd98a" />
+    <path d="M0 24L-22 12V36ZM0 24L22 12V36Z" fill="#d3202f" /><circle cy="24" r="6" fill="#ff5a55" />
+  </g>
+
+  <!-- Lady Justice -->
+  <g>
+    <path d="M366 292Q360 246 402 246Q446 248 438 300Q444 330 432 346H372Q360 322 366 292Z" fill="#c4928f" />
+    <path d="M430 288Q470 296 482 336Q466 330 456 336Q450 308 428 302Z" fill="#b8202f" />
+    <path d="M428 294Q452 316 452 352Q440 342 430 346Q434 318 420 302Z" fill="#8d1021" />
+    <path d="M387 326H414V360Q430 366 440 374H360Q376 366 387 360Z" fill="#e6c4b8" /><path d="M387 334Q402 350 414 336V350Q398 358 387 344Z" fill="#c4928f" />
+
+    <path id="robeShape" d="M352 376Q376 366 384 368Q400 388 418 368Q430 366 450 378Q454 430 436 482Q452 560 466 640Q474 700 484 742H316Q326 690 334 640Q346 560 364 482Q346 430 352 376Z" fill="url(#robe)" />
+    <g clip-path="url(#robeClip)">
+      <path d="M418 368Q438 430 422 484Q440 600 440 742H500V360Z" fill="#cfa09a" opacity=".75" />
+      <path d="M384 500Q372 620 344 742H362Q386 620 390 500ZM404 500Q408 620 396 742H416Q420 610 412 500Z" fill="#d3a59e" />
+      <path d="M436 520Q452 630 458 742H470Q462 620 442 520Z" fill="#9c6166" opacity=".6" />
+      <path d="M370 384Q382 430 398 470Q376 440 362 392Z" fill="#dcb3aa" />
+      <path d="M440 366L456 392Q420 450 356 520L346 486Q410 440 440 366Z" fill="#fffaf2" />
+      <path d="M456 392Q420 450 356 520L354 510Q414 446 450 382Z" fill="#c4928f" />
+      <path d="M340 478Q400 496 460 478V492Q400 510 340 492Z" fill="url(#brass)" />
+    </g>
+
+    <!-- Face -->
+    <path d="M371 290Q371 262 402 262Q432 262 431 294Q430 326 402 342Q374 328 371 290Z" fill="#fff4e6" />
+    <path d="M412 262Q432 266 431 294Q430 326 402 342Q420 318 416 290Z" fill="#e3bfb4" />
+    <path d="M401 302L396 315H404" fill="none" stroke="#c4928f" stroke-width="2" stroke-linejoin="round" />
+    <path d="M392 325Q401 331 410 325Q401 321 392 325Z" fill="#b5666a" />
+    <path d="M366 292Q364 246 404 244Q442 248 437 292Q428 262 402 262Q376 264 366 292Z" fill="#e6c4b8" />
+    <path d="M368 282Q402 290 436 282V300Q402 309 368 300Z" fill="#d3202f" /><path d="M414 287Q428 286 436 282V300Q426 304 414 305Z" fill="#99142a" />
+    <path d="M366 268Q402 246 438 268" fill="none" stroke="#ffd98a" stroke-width="7" stroke-dasharray="9 3" stroke-linecap="round" />
+
+    <!-- Sword and lowered arm -->
+    <path d="M473 562H489V716L481 740L473 716Z" fill="#fff" /><path d="M481 562H489V716L481 740Z" fill="#b98d94" />
+    <path d="M440 380Q462 382 472 410L500 468Q504 476 500 486L492 532H474L478 478L440 424Z" fill="#e6c4b8" />
+    <path d="M462 384L500 468Q504 476 500 486L492 532H484L490 480Z" fill="#b98583" />
+    <rect x="477" y="512" width="9" height="46" fill="#8f5418" /><circle cx="481" cy="509" r="8" fill="url(#brass)" />
+    <rect x="450" y="554" width="62" height="10" rx="5" fill="url(#brass)" />
+    <rect x="470" y="524" width="23" height="26" rx="10" fill="#fff4e6" /><path d="M472 533H491M472 541H491" stroke="#c4928f" stroke-width="2" />
+  </g>
+
+  <!-- Balance: post, then the arm that holds it -->
+  <path d="M396 128H404V222L400 230L396 222Z" fill="url(#brass)" />
+  <path d="M384 374Q358 376 346 400L306 296Q302 284 310 276L388 190L404 204L334 288L372 372Z" fill="#fff4e6" />
+  <path d="M404 204L334 288L372 372L362 380L322 292Q320 286 324 280L396 197Z" fill="#dcb3aa" />
+  <path d="M352 376Q340 384 342 414Q364 404 382 382Q372 370 352 376Z" fill="#fff7ec" />
+
+  <g #leftPan transform="translate(174.6 195.7)"><use href="#pan" /><use href="#bowl" /></g>
+  <g #rightPan transform="translate(625.4 104.3)"><use href="#pan" /><use href="#bowl" /></g>
+
+  <g #beam transform="translate(400 150) rotate(-11.46)">
+    <path d="M-236-4Q-120-20 0-9Q120-20 236-4V4Q120-4 0 11Q-120-4-236 4Z" fill="url(#brass)" />
+    <circle cx="-230" r="9" fill="#ffe3a0" /><circle cx="230" r="9" fill="#ffe3a0" />
+  </g>
+  <circle cx="400" cy="150" r="17" fill="url(#brass)" /><circle cx="400" cy="150" r="7" fill="#8f5418" />
+  <path d="M400 100l6 12 13 2-9 10 2 13-12-6-12 6 2-13-9-10 13-2Z" fill="#ffe3a0" />
+  <rect x="387" y="186" width="27" height="30" rx="11" fill="#fff4e6" /><path d="M390 196H412M390 205H412" stroke="#c4928f" stroke-width="2" />
+
+  <g #oldYear class="year old" transform="translate(174.6 359.7)">
+    @for (d of depth; track d) { <text [attr.x]="d" [attr.y]="34 + d * 0.6" class="side" aria-hidden="true" textLength="196" lengthAdjust="spacingAndGlyphs">2026</text> }
+    <text y="34" textLength="196" lengthAdjust="spacingAndGlyphs">2026</text>
+  </g>
+  <g #newYear class="year new" transform="translate(625.4 -1300)">
+    @for (d of depth; track d) { <text [attr.x]="d" [attr.y]="34 + d * 0.6" class="side" aria-hidden="true" textLength="196" lengthAdjust="spacingAndGlyphs">2027</text> }
+    <text y="34" textLength="196" lengthAdjust="spacingAndGlyphs">2027</text>
+  </g>
+
+  <!-- Snow in front, so 2026 sinks into it -->
+  <path d="M-3000 866Q-900 846 0 842Q70 818 134 834T300 856Q420 868 560 854T800 852Q1700 850 3800 866V1000H-3000Z" fill="url(#snow)" />
+  @if (landed()) {
+    @for (p of puffs; track p) {
+      <circle [attr.cx]="160 + p" cy="836" r="13" class="puff" [style.--dx]="p * 0.7 + 'px'" [style.--dy]="-75 + (p < 0 ? -p : p) * 0.4 + 'px'" />
+    }
+  }
+
+  <!-- Presents: each one is a button -->
+  @for (g of gifts; track g.title; let i = $index) {
+    <g class="gift" role="button" tabindex="0" [class.open]="opened().has(i)" [style.--wait]="i * -1.3 + 's'"
+      [attr.aria-label]="(i + 1) + '-р бэлгийг нээх (нийт ' + gifts.length + ')'" [attr.transform]="'translate(' + g.x + ' ' + g.ground + ')'"
+      (click)="giftOpened.emit(i)" (keydown.enter)="giftOpened.emit(i)" (keydown.space)="$event.preventDefault(); giftOpened.emit(i)">
+      <rect class="hit" x="-9" [attr.y]="-g.height - 42" [attr.width]="g.width + 18" [attr.height]="g.height + 50" rx="8" />
+      <circle class="halo" [attr.cx]="g.width / 2" [attr.cy]="-g.height * 0.75" [attr.r]="g.width * 1.05" />
+      <g class="body">
+        <path class="light" [attr.d]="'M4 ' + -g.height + 'L-14 ' + (-g.height - 62) + 'H' + (g.width + 14) + 'L' + (g.width - 4) + ' ' + -g.height + 'Z'" />
+        <rect [attr.y]="-g.height" [attr.width]="g.width" [attr.height]="g.height" [attr.fill]="g.box" />
+        <rect [attr.x]="g.width * 0.68" [attr.y]="-g.height" [attr.width]="g.width * 0.32" [attr.height]="g.height" [attr.fill]="g.shade" />
+        <rect [attr.x]="g.width / 2 - 7" [attr.y]="-g.height" width="14" [attr.height]="g.height" [attr.fill]="g.ribbon" />
+        <g class="lid">
+          <rect x="-5" [attr.y]="-g.height - 10" [attr.width]="g.width + 10" height="16" rx="2" [attr.fill]="g.box" />
+          <rect [attr.x]="g.width * 0.68" [attr.y]="-g.height - 10" [attr.width]="g.width * 0.32 + 5" height="16" rx="2" [attr.fill]="g.shade" />
+          <rect [attr.x]="g.width / 2 - 7" [attr.y]="-g.height - 10" width="14" height="16" [attr.fill]="g.ribbon" />
+          <path [attr.transform]="'translate(' + g.width / 2 + ' ' + (-g.height - 10) + ')'" [attr.fill]="g.ribbon"
+            d="M0 0Q-31-4-25-22Q-7-26 0 0Q7-26 25-22Q31-4 0 0Z" />
+        </g>
+      </g>
+      @for (s of sparkles; track $index) {
+        <g [attr.transform]="'translate(' + g.width * s.x + ' ' + (-g.height * s.y - 10) + ') scale(' + s.size + ')'">
+          <path class="sparkle" [style.animation-delay]="i * -0.37 - $index * 0.45 + 's'"
+            d="M0-12Q1.5-1.5 12 0Q1.5 1.5 0 12Q-1.5 1.5-12 0Q-1.5-1.5 0-12Z" />
+        </g>
+      }
+    </g>
+  }
+</svg>

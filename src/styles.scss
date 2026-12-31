@@ -1,1 +1,11 @@
-/* You can add global styles to this file, and also import other style files */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  color-scheme: dark;
+  background: #4a0a18;
+  color: #fff4e6;
+  font: 400 17px/1.55 'Commissioner', system-ui, sans-serif;
+}

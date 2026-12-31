@@ -1,0 +1,63 @@
+:host { display: block; }
+
+svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.court { fill: #a83440; opacity: .55; }
+.roof-snow { fill: #f3cfc6; }
+
+.year text {
+  font: 92px 'Yeseva One', Georgia, serif;
+  text-anchor: middle;
+}
+.old { fill: #d9c3c4; }
+.old .side { fill: #7c5a62; }
+.new { fill: url(#gold); }
+.new .side { fill: #a8611a; }
+
+.bulb { animation: twinkle 2.4s ease-in-out infinite alternate; }
+.late { animation-delay: -2.4s; }
+.puff { fill: #fffaf4; animation: puff 1s ease-out both; }
+
+.gift {
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible .hit { stroke: #6d1021; }
+  &:hover .lid { transform: translateY(-7px) rotate(-3deg); }
+  &.open .body { animation: none; }
+  &.open .halo, &.open .sparkle { animation: none; opacity: 0; }
+  &.open .lid { transform: translate(-8px, -26px) rotate(-16deg); }
+  &.open .light { opacity: .9; }
+}
+.hit { fill: transparent; stroke: transparent; stroke-width: 4; }
+.body, .lid { transform-box: fill-box; transform-origin: 50% 100%; }
+.body { animation: hop 4.5s var(--wait) infinite; }
+.halo, .sparkle { pointer-events: none; transform-box: fill-box; transform-origin: center; }
+.halo { fill: url(#halo); animation: pulse 1.6s ease-in-out infinite alternate; }
+.sparkle { fill: #fffbe8; stroke: #f5b640; stroke-width: 1; animation: sparkle 2.7s ease-in-out infinite; }
+.lid { transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.light { fill: url(#glow); opacity: 0; transition: opacity .4s; }
+
+@keyframes hop {
+  0%, 80%, 100% { transform: none; }
+  84% { transform: translateY(-14px) rotate(-5deg); }
+  88% { transform: rotate(4deg); }
+  92% { transform: translateY(-6px) rotate(-3deg); }
+  96% { transform: rotate(2deg); }
+}
+@keyframes pulse { from { opacity: .55; transform: scale(.9); } to { opacity: 1; transform: scale(1.1); } }
+@keyframes sparkle {
+  0%, 55%, 100% { opacity: 0; transform: scale(0) rotate(0); }
+  25% { opacity: 1; transform: scale(1.15) rotate(45deg); }
+}
+@keyframes twinkle { from { opacity: 1; } to { opacity: .35; } }
+@keyframes puff {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bulb, .body, .halo, .sparkle { animation: none; }
+  .lid, .light { transition: none; }
+  .puff { display: none; }
+}
