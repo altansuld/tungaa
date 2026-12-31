@@ -1,13 +1,13 @@
-import { Component, DestroyRef, ElementRef, NgZone, afterNextRender, inject, signal } from '@angular/core';
-import { LOOP_BEATS, NOTES, SECONDS_PER_BEAT, createRoom, strike } from './auld-lang-syne';
+import { Component, DestroyRef, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
 
-const LOOKAHEAD = 1;
-const FADE = 0.25;
+/** From 0 to 1. */
+const VOLUME = 0.6;
 
 /** Background music, on by default, with a sound on/off button. */
 @Component({
   selector: 'app-music',
   template: `
+    <audio #audio src="youreenough.mp3" loop preload="auto" (playing)="playing.set(true)" (pause)="playing.set(false)"></audio>
     <button type="button" (click)="toggle()" [attr.aria-label]="playing() ? 'Хөгжим унтраах' : 'Хөгжим асаах'"
       [title]="playing() ? 'Хөгжим унтраах' : 'Хөгжим асаах'">
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -39,19 +39,14 @@ export class MusicComponent {
   protected readonly playing = signal(false);
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly zone = inject(NgZone);
-  private ctx?: AudioContext;
-  private master?: GainNode;
-  private room?: GainNode;
-  private timer?: ReturnType<typeof setInterval>;
-  private pauseTimer?: ReturnType<typeof setTimeout>;
-  private wanted = false;
-  private next = 0;
-  private loopStart = 0;
+  private readonly audio = viewChild.required<ElementRef<HTMLAudioElement>>('audio');
+  private wanted = true;
 
   constructor() {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
+      const audio = this.audio().nativeElement;
+      audio.volume = VOLUME;
       this.play();
 
       // Browsers may hold sound back until the visitor first interacts with the page.
@@ -60,81 +55,30 @@ export class MusicComponent {
       const onGesture = (event: Event) => {
         if (this.playing() || !this.wanted) stopWaiting();
         // The button does its own starting.
-        else if (!this.host.nativeElement.contains(event.target as Node)) this.resume();
+        else if (!this.host.nativeElement.contains(event.target as Node)) this.play();
       };
       const onVisibility = () => {
-        if (document.hidden) this.ctx?.suspend().catch(() => {});
-        else if (this.wanted) this.resume();
+        if (document.hidden) audio.pause();
+        else if (this.wanted) this.play();
       };
       gestures.forEach(g => document.addEventListener(g, onGesture, true));
       document.addEventListener('visibilitychange', onVisibility);
       destroyRef.onDestroy(() => {
         stopWaiting();
         document.removeEventListener('visibilitychange', onVisibility);
-        clearInterval(this.timer);
-        clearTimeout(this.pauseTimer);
-        this.ctx?.close();
-        this.ctx = undefined;
+        audio.pause();
       });
     });
   }
 
   protected toggle() {
-    if (this.playing()) this.pause();
-    else this.play();
+    this.wanted = !this.playing();
+    if (this.wanted) this.play();
+    else this.audio().nativeElement.pause();
   }
 
   private play() {
-    this.wanted = true;
-    clearTimeout(this.pauseTimer);
-    clearInterval(this.timer);
-    if (!this.ctx) {
-      const ctx = (this.ctx = new AudioContext());
-      this.master = ctx.createGain();
-      this.master.gain.value = 0;
-      this.master.connect(ctx.destination);
-      this.room = createRoom(ctx, this.master);
-      this.loopStart = ctx.currentTime + 0.15;
-      ctx.onstatechange = () => this.zone.run(() => this.updatePlaying());
-    }
-    this.resume();
-    this.master!.gain.setTargetAtTime(1, this.ctx.currentTime, FADE / 3);
-    this.updatePlaying();
-    this.zone.runOutsideAngular(() => {
-      this.schedule();
-      this.timer = setInterval(() => this.schedule(), 250);
-    });
-  }
-
-  private updatePlaying() {
-    this.playing.set(this.wanted && this.ctx?.state === 'running');
-  }
-
-  private resume() {
-    // Rejects if the page goes away while sound is still starting; nothing is left to play then.
-    this.ctx?.resume().catch(() => {});
-  }
-
-  /** Fades out, then freezes the clock so the tune resumes where it stopped. */
-  private pause() {
-    this.wanted = false;
-    clearInterval(this.timer);
-    this.master!.gain.setTargetAtTime(0, this.ctx!.currentTime, FADE / 3);
-    this.pauseTimer = setTimeout(() => this.ctx?.suspend().catch(() => {}), FADE * 1000);
-    this.updatePlaying();
-  }
-
-  private schedule() {
-    const ctx = this.ctx!;
-    for (;;) {
-      const note = NOTES[this.next];
-      const time = this.loopStart + note.at * SECONDS_PER_BEAT;
-      if (time > ctx.currentTime + LOOKAHEAD) return;
-      strike(ctx, this.room!, note, Math.max(time, ctx.currentTime));
-      if (++this.next === NOTES.length) {
-        this.next = 0;
-        this.loopStart += LOOP_BEATS * SECONDS_PER_BEAT;
-      }
-    }
+    // Rejects when the browser does not allow sound yet; the next interaction tries again.
+    this.audio().nativeElement.play().catch(() => {});
   }
 }
