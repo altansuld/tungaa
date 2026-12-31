@@ -14,30 +14,50 @@ describe('Home page', () => {
     expect(page.querySelector('.new')?.textContent).toContain('2027');
   });
 
-  it('opens each present once and shows its message', async () => {
+  it('lets the visitor open three presents, then hides the rest', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     const harness = await RouterTestingHarness.create('/');
     const page = harness.routeNativeElement!;
     const gifts = page.querySelectorAll('.gift');
     const dialog = page.querySelector('dialog')!;
-    expect(gifts.length).toBe(GIFTS.length);
-
-    gifts[2].dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    harness.detectChanges();
-    expect(dialog.open).toBeTrue();
-    expect(dialog.textContent).toContain(GIFTS[2].message);
-
-    const seen = new Set([dialog.querySelector('h2')!.textContent]);
-    for (let i = 1; i < GIFTS.length; i++) {
-      dialog.querySelector<HTMLButtonElement>('.actions button:not(.plain)')!.click();
+    const hint = page.querySelector('.hint')!;
+    const click = (index: number) => {
+      gifts[index].dispatchEvent(new MouseEvent('click', { bubbles: true }));
       harness.detectChanges();
-      seen.add(dialog.querySelector('h2')!.textContent);
-    }
-    expect(seen.size).toBe(GIFTS.length);
-    expect(page.querySelectorAll('.gift.open').length).toBe(GIFTS.length);
-    expect(dialog.querySelector('.actions button:not(.plain)')).toBeNull();
+    };
+    const closeCard = async () => {
+      const closed = new Promise(resolve => dialog.addEventListener('close', resolve, { once: true }));
+      dialog.querySelector<HTMLButtonElement>('.actions button')!.click();
+      await closed;
+      harness.detectChanges();
+    };
+    const gone = () => page.querySelectorAll('.gift.gone').length;
+    expect(gifts.length).toBe(GIFTS.length);
+    expect(hint.textContent).toContain('0/3');
 
-    dialog.querySelector<HTMLButtonElement>('.plain')!.click();
+    for (const index of [2, 0]) {
+      click(index);
+      expect(dialog.open).toBeTrue();
+      expect(dialog.textContent).toContain(GIFTS[index].message);
+      await closeCard();
+      expect(gone()).toBe(0);
+    }
+
+    // Reading an open present again does not use up a pick.
+    click(2);
+    await closeCard();
+    expect(hint.textContent).toContain('2/3');
+
+    click(5);
+    expect(gone()).toBe(0);
+    await closeCard();
+    expect(hint.textContent).toContain('3/3');
+    expect(gone()).toBe(GIFTS.length - 3);
+    expect(page.querySelectorAll('.gift.open').length).toBe(3);
+
+    click(1);
     expect(dialog.open).toBeFalse();
+    click(5);
+    expect(dialog.textContent).toContain(GIFTS[5].message);
   });
 });

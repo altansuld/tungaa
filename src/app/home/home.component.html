@@ -24,12 +24,12 @@
   <section>
     <h1><span>Шинэ Оны Мэнд,</span>&ngsp;<span>Тунгаа</span></h1>
     <p>2027 он чамд болон гэр бүлд тань эрүүл мэнд, ажлын өндөр амжилт, сайн сайхныг авч ирэх болтугай</p>
-    <p class="hint">Аз дуудах бэлгүүдээ сонгоорой</p>
+    <p class="hint">Аз дуудах {{ picks }} бэлгээ сонгоорой ({{ opened().size }}/{{ picks }})</p>
   </section>
 
-  <app-justice-scene [opened]="opened()" (giftOpened)="open($event)" (settled)="celebrating.set(true)" />
+  <app-justice-scene [opened]="opened()" [pickingOver]="pickingOver()" (giftOpened)="open($event)" (settled)="celebrating.set(true)" />
 
-  <dialog #card aria-labelledby="fortune-title" aria-describedby="fortune-text" (click)="closeOnBackdrop($event)">
+  <dialog #card aria-labelledby="fortune-title" aria-describedby="fortune-text" (click)="closeOnBackdrop($event)" (close)="cardOpen.set(false)">
     @if (current(); as gift) {
       <div class="card">
         <svg viewBox="-60 -40 120 62" aria-hidden="true">
@@ -39,10 +39,7 @@
         <h2 id="fortune-title">{{ gift.title }}</h2>
         <p id="fortune-text">{{ gift.message }}</p>
         <div class="actions">
-          @if (nextGift() !== undefined) {
-            <button type="button" (click)="open(nextGift()!)">Дараагийнхыг нээх</button>
-          }
-          <button type="button" class="plain" (click)="card.close()">Хаах</button>
+          <button type="button" (click)="card.close()">{{ opened().size < picks ? 'Дараагийнхыг сонгох' : 'Хаах' }}</button>
         </div>
       </div>
     }

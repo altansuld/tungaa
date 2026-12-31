@@ -146,7 +146,7 @@
 
   <!-- Presents: each one is a button -->
   @for (g of gifts; track g.title; let i = $index) {
-    <g class="gift" role="button" tabindex="0" [class.open]="opened().has(i)" [style.--wait]="i * -1.3 + 's'"
+    <g class="gift" role="button" tabindex="0" [class.open]="opened().has(i)" [class.gone]="pickingOver() && !opened().has(i)" [style.--wait]="i * -1.3 + 's'"
       [attr.aria-label]="(i + 1) + '-р бэлгийг нээх (нийт ' + gifts.length + ')'" [attr.transform]="'translate(' + g.x + ' ' + g.ground + ')'"
       (click)="giftOpened.emit(i)" (keydown.enter)="giftOpened.emit(i)" (keydown.space)="$event.preventDefault(); giftOpened.emit(i)">
       <rect class="hit" x="-9" [attr.y]="-g.height - 42" [attr.width]="g.width + 18" [attr.height]="g.height + 50" rx="8" />

@@ -16,6 +16,8 @@ export class JusticeSceneComponent {
 
   /** Indexes of the presents that are already open. */
   readonly opened = input<ReadonlySet<number>>(new Set());
+  /** Hides every present that was not opened. */
+  readonly pickingOver = input(false);
   readonly giftOpened = output<number>();
 
   protected readonly gifts = GIFTS;

@@ -11,6 +11,9 @@ export interface Gift {
   ribbon: string;
 }
 
+/** How many presents a visitor may open; the rest then disappear. Starts over on refresh. */
+export const PICKS = 3;
+
 export const GIFTS: readonly Gift[] = [
   {
     title: 'Эрүүл энх',
